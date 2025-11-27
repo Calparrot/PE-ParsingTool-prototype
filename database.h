@@ -177,7 +177,7 @@ struct IMAGE_SECTION_HEADER {
 };
 #pragma pack(pop)
 
-class strucresults {
+class structuresults {
 private:
     std::vector<Diaresults> diarelist{};
 public:

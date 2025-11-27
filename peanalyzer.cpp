@@ -9,7 +9,7 @@
 #define REASONABLE_MAX_SECTIONS 128 // 节区头数量解析上限
 
 SharedStructure shared_structure{};
-extern strucresults data_container;
+extern structuresults data_container;
 
 /* private里的工具函数 */
 void PEanalyzer::clear_buffer() {
@@ -600,5 +600,4 @@ bool PEanalyzer::section_headers_analisis() {
 		}
 	}
 	
-
 }

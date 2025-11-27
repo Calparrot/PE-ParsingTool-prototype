@@ -70,6 +70,7 @@ struct SharedStructure {
     uint32_t tls_table_size_;         // TLS表大小
     
     uint32_t size_of_headers_;        // 所有头的大小
+	uint64_t size_of_file_;           // 文件大小
 
     uint32_t section_table_offset_;   // 节表在文件中的偏移
     
@@ -98,7 +99,7 @@ public:
             mulbuffer[i] = 0;
 		}
     }
-    /* 调用时一定要按顺序调用 */
+    /* 在main函数中调用时一定要按顺序调用 */
     bool mzcheck();
 	bool dosheader_analysis();
     bool dosstub_analysis();
