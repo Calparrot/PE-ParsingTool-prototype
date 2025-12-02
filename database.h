@@ -19,19 +19,19 @@ struct Diaresults {
     std::string component_name_;    // 结构名称
     std::string component_type_;    // 结构类型"header", "section", "table"
 
-    bool isvalid = true;          // 格式是否有效
-    bool issuspicious = false;    // 是否可疑
+    bool isvalid = true;            // 格式是否有效
+    bool issuspicious = false;      // 是否可疑
 
     std::vector<std::string> field_anomalies_;     // 字段异常列表
     std::vector<std::string> excursion_anomalies_; // 地址（解析段本身地址异常，不是指地址值）异常列表
     std::vector<std::string> warnings_;            // 警告信息
     std::vector<std::string> informations_;        // 普通信息
 
-    uint32_t confidence_level_ = 100;               // 置信度 (0-100)
+    uint32_t confidence_level_ = 100;              // 置信度 (0-100)
     std::vector<std::string> evidence_;            // 判断依据
 
-    uint32_t file_offset_ = 0;                      // 在文件中的偏移
-    uint32_t data_size_ = 0;                        // 数据大小
+    uint32_t file_offset_ = 0;                     // 在文件中的偏移
+    uint32_t data_size_ = 0;                       // 数据大小
 };
 
 struct BreakDown {

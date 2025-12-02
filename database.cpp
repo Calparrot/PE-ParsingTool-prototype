@@ -44,10 +44,12 @@ bool is_this_section_valid(const IMAGE_SECTION_HEADER& header) {
 		}
 	}
 	else {
-		/* 暂定区域，这里没有检查pointertorawdata等数过大造成的溢出问题，可能导致比较失误 */
-		if (header.PointerToRawData + header.SizeOfRawData >= shared_structure.size_of_file_) {
+		if (static_cast<uint64_t>(header.PointerToRawData) + static_cast<uint64_t>(header.SizeOfRawData) >= shared_structure.size_of_file_) {
 			return false;
 		}
+	}
+	if (header.Characteristics == 0) {
+		return false;
 	}
 	/*    （最重要的检查）
 		if (header.SizeOfRawData > 0) {

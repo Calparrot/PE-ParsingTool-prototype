@@ -24,6 +24,8 @@
    section_headers_analisis()：节区头分析函数
 */
 
+extern uint64_t file_size;
+
 struct SharedStructure {
     uint32_t peheader_offset_;        // NT头偏移
     int8_t peheader_offset_isvalid_ = true;
@@ -69,8 +71,8 @@ struct SharedStructure {
     uint32_t tls_table_RVA_;          // DataDirectory[9]
     uint32_t tls_table_size_;         // TLS表大小
     
-    uint32_t size_of_headers_;        // 所有头的大小
-	uint64_t size_of_file_;           // 文件大小
+    uint32_t size_of_headers_;          // 所有头的大小
+	uint64_t size_of_file_ = file_size; // 文件大小
 
     uint32_t section_table_offset_;   // 节表在文件中的偏移
     

@@ -10,6 +10,7 @@
     target  ：目标文件解析器（一阶段）
 */
 
+uint64_t file_size;
 bool readfile(std::string filepath, std::ifstream& file); //打开文件
 
 int main() {
@@ -41,6 +42,7 @@ bool readfile(std::string filepath, std::ifstream& myfile) {
         return false;
     }
     else {
+        file_size = myfile.tellg();
         return true;
     }
 }
